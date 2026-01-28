@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a student with 8848 Tutoring to start your learning journey. Sign up for personalized tutoring.">
+    <meta name="keywords" content="student registration, sign up for tutoring, 8848tutoring, enroll online, maths tutoring">
+    <link rel="icon" type="image/png" href="../media/logo.png">
+    <title>Student Registration - 8848 Tutoring | Enroll Today</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="../media/logo.png" alt="8848 Tutoring Logo"></a>
+                <span>8848Tutoring</span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="games.html">Math Games</a></li>
+                <li class="nav-login-btn"><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero" style="text-align: center; margin-bottom: 2rem;">
+            <h1>Student Registration</h1>
+            <p>Join 8848 Tutoring and start your journey to academic excellence</p>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin: 2rem 0;">
+            <div style="width: 100%; max-width: 600px; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <script src="https://app.tutorbird.com/Widget/v4/Widget.ashx?settings=eyJTY2hvb2xJRCI6InNjaF9wUFlKQiIsIldlYnNpdGVJRCI6Indic181cjFKbiIsIldlYnNpdGVCbG9ja0lEIjoid2JiX2M2c2hKMCJ9"></script>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> 8848Tutoring. All Rights Reserved. | <a href="terms.html">Terms & Conditions</a></p>
+    </footer>
+
+    <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

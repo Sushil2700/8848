@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play interactive math games to sharpen your skills. Speed Arithmetic, GCSE prep, Angle Archer, and Memory Match games by 8848 Tutoring.">
+    <meta name="keywords" content="math games, maths games, interactive learning, GCSE maths, arithmetic games, 8848tutoring games">
+    <link rel="icon" type="image/png" href="../media/logo.png">
+    <title>Math Games - 8848 Tutoring | Interactive Learning Tools</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <script src="../js/games.js"></script>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="../media/logo.png" alt="8848 Tutoring Logo"></a>
+                <span>8848Tutoring</span>
+            </div>
+            <ul>
+                <li><a href="#" onclick="showMenu()">Game Home</a></li>
+                <li><a href="index.html">Main Site</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero game-hero">
+            <h1>Mental Gym</h1>
+            <p>Sharpen your mind before your next climb.</p>
+        </div>
+
+        <div class="game-container">
+            <!-- Game Selection Menu -->
+            <div class="game-selection" id="game-menu">
+                <div class="game-card" onclick="startGame('speed')">
+                    <div class="game-icon">⚡</div>
+                    <h3>Speed Arithmetic</h3>
+                    <p>Race against the clock! 60s sprint.</p>
+                </div>
+                <div class="game-card" onclick="startGame('summit')">
+                    <div class="game-icon">🏔️</div>
+                    <h3>Summit Challenge</h3>
+                    <p>Questions get harder. Don't fall!</p>
+                </div>
+                <div class="game-card" onclick="startGame('gcse')">
+                    <div class="game-icon">🎓</div>
+                    <h3>GCSE Gateway</h3>
+                    <p>Algebra & Geometry practice.</p>
+                </div>
+                <!-- NEW VISUAL GAMES -->
+                <div class="game-card" onclick="startGame('angle')">
+                    <div class="game-icon">📐</div>
+                    <h3>Angle Archer</h3>
+                    <p>Visual estimation. Aim true!</p>
+                </div>
+                <div class="game-card" onclick="startGame('angle-hard')">
+                    <div class="game-icon">🎯</div>
+                    <h3>Angle Archer (Hard)</h3>
+                    <p>Use SUVAT to calculate the angle.</p>
+                </div>
+                <div class="game-card" onclick="startGame('memory')">
+                    <div class="game-icon">🧠</div>
+                    <h3>Equation Match</h3>
+                    <p>Find the pairs. Test your memory.</p>
+                </div>
+                <div class="game-card" onclick="startGame('racing')">
+                    <div class="game-icon">🏎️</div>
+                    <h3>Math Racer</h3>
+                    <p>Solve problems to accelerate!</p>
+                </div>
+            </div>
+
+            <!-- Active Game Interface -->
+            <div id="active-game-area">
+                <div class="score-board">
+                    <span id="score-display">Score: 0</span>
+                    <span id="timer-display">Time: 60s</span>
+                </div>
+                
+                <!-- Standard Math Question Container -->
+                <div id="question-container" class="hidden">
+                    <div class="problem-display" id="problem-text">2 + 2 = ?</div>
+                    
+                    <!-- Multiple Choice Options -->
+                    <div class="options-grid" id="options-area">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                    
+                    <!-- Input Area (for Summit Mode) -->
+                    <div id="input-area" class="hidden">
+                        <input type="number" id="answer-input" placeholder="?">
+                        <button class="btn" onclick="checkInputAnswer()" style="margin-left: 10px; padding: 0.5rem 1.5rem;">Submit</button>
+                    </div>
+                </div>
+
+                <!-- NEW: Angle Archer Container -->
+                <div id="angle-container" class="hidden">
+                    <h2 id="angle-instructions" style="color:var(--blue); margin-bottom:1rem;">
+                        <div>Target (relative to cannon): <span id="target-coords">(0, 0)</span></div>
+                        <div id="speed-display-container" class="hidden" style="font-size: 2rem; color: var(--orange); margin-top: 0.5rem;">
+                            Speed: <span id="speed-value">200</span> px/s
+                        </div>
+                    </h2>
+                    <canvas id="angle-canvas" width="800" height="400"></canvas>
+                    <div class="angle-controls">
+                        <span>0°</span>
+                        <input type="range" id="angle-slider" min="0" max="90" value="45" step="0.1" oninput="updateAnglePreview(this.value)">
+                        <span>90°</span>
+                        <span style="color: var(--text-dim); width: 80px; text-align: left;">Aim: <span id="angle-value">45.0</span>°</span>
+                        <button id="fire-button" class="btn" onclick="fireProjectile()">FIRE!</button>
+                        <button id="new-speed-button" class="btn hidden" onclick="initAngleGame()" style="background: var(--orange); margin-left: 10px;">New Speed</button>
+                    </div>
+                    <p style="margin-top:1rem; color: var(--text-dim); font-size: 0.9rem;">Drag slider to aim. Hit the blue circle!</p>
+                </div>
+
+                <!-- NEW: Memory Match Container -->
+                <div id="memory-container" class="hidden">
+                    <div class="memory-grid" id="memory-grid">
+                        <!-- Cards injected via JS -->
+                    </div>
+                    <p style="margin-top:2rem; color: var(--text-dim);">Match equations with their answers!</p>
+                </div>
+
+                <!-- NEW: Car Racing Container -->
+                <div id="racing-container" class="hidden">
+                    <h2 style="color: var(--blue); margin-bottom: 1rem;">Math Racer</h2>
+                    <canvas id="racing-canvas" width="800" height="400" style="border: 2px solid var(--blue); border-radius: 10px; background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%); display: block; margin: 0 auto;"></canvas>
+                    <div id="racing-problem" class="problem-display" style="margin-top: 1rem;">2 + 2 = ?</div>
+                    <div class="options-grid" id="racing-options" style="margin-top: 1rem;">
+                        <!-- Racing option buttons injected via JS -->
+                    </div>
+                    <p style="margin-top:1rem; color: var(--text-dim); font-size: 0.9rem;">⏱️ Solve quickly to avoid obstacles! Correct answers refuel your car.</p>
+                    
+                    <!-- High Scores Scoreboard -->
+                    <div style="margin-top: 2rem; background: rgba(79, 179, 246, 0.1); padding: 1.5rem; border-radius: 10px; max-width: 400px; margin-left: auto; margin-right: auto;">
+                        <h3 style="color: var(--orange); margin-bottom: 1rem; text-align: center;">🏆 Your High Scores</h3>
+                        <div id="racing-scoreboard" style="text-align: left; color: var(--text);">
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <span>🥇 1st Place:</span>
+                                <span id="score-1" style="color: var(--orange); font-weight: bold;">0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0; padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <span>🥈 2nd Place:</span>
+                                <span id="score-2" style="color: #C0C0C0; font-weight: bold;">0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0; padding: 0.5rem;">
+                                <span>🥉 3rd Place:</span>
+                                <span id="score-3" style="color: #CD7F32; font-weight: bold;">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over / Results -->
+                <div id="game-over-screen" class="hidden">
+                    <h2 style="color: var(--blue); margin-bottom: 1rem;">Game Over!</h2>
+                    <p style="font-size: 1.5rem; margin-bottom: 2rem;">Final Score: <span id="final-score">0</span></p>
+                    
+                    <button class="btn" onclick="resetGame()">Play Again</button>
+                    <button class="btn" onclick="showMenu()" style="background: transparent; border: 1px solid var(--text-dim); margin-left: 10px;">Menu</button>
+                    
+                    <div class="tutor-promo">
+                        <p>Found that tricky? Or just want to reach the next level?</p>
+                        <a href="meeting.html" class="btn" style="background: var(--orange);">Book a Free Session</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> 8848 Tutoring. All Rights Reserved. | <a href="terms.html">Terms & Conditions</a></p>
+    </footer>
+
+    <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
